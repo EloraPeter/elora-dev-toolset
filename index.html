@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elora Dev Toolset</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-coy.min.css" rel="stylesheet" async>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-theme">
+    <main>
+        <h1 id="logo">Dev Toolset</h1>
+        <button id="theme-toggle" class="tooltip" data-tooltip="Toggle Dark/Light Theme"><i
+                class="fas fa-moon icon"></i></button>
+        <button id="menu-toggle" class="tooltip" data-tooltip="Open Theme Menu"><i
+                class="fas fa-bars icon"></i></button>
+        <div id="theme-sidebar">
+            <h2><i class="fas fa-paint-brush"></i> Customize Vibe</h2>
+            <select id="vibe-select">
+                <option value="cutesy">Cutesy</option>
+                <option value="techy">Techy</option>
+                <option value="minimal">Minimal</option>
+                <option value="custom">Custom</option>
+            </select>
+            <div id="custom-theme">
+                <label>Background Gradient Start:</label>
+                <input type="color" id="bg-start">
+                <label>Background Gradient End:</label>
+                <input type="color" id="bg-end">
+                <label>Button Color:</label>
+                <input type="color" id="btn-color">
+                <button onclick="applyCustomTheme()">Apply Custom Theme</button>
+            </div>
+        </div>
+        <div class="container">
+            <!-- Color Palette Generator -->
+            <div class="tool">
+                <h2><i class="fas fa-palette"></i> Color Palette Generator</h2>
+                <div class="button-group">
+                    <button onclick="generatePalette()" class="tooltip" data-tooltip="Generate new colors"><i
+                            class="fas fa-sync-alt"></i> Generate</button>
+                    <select id="palette-format" class="tooltip" data-tooltip="Choose export format">
+                        <option value="text">Text</option>
+                        <option value="css">CSS Variables</option>
+                        <option value="json">JSON</option>
+                        <option value="scss">SCSS</option>
+                    </select>
+                    <button onclick="downloadPalette()" class="tooltip" data-tooltip="Download palette"><i
+                            class="fas fa-download"></i> Download</button>
+                    <button onclick="sharePalette()" class="tooltip" data-tooltip="Copy shareable link"><i
+                            class="fas fa-share"></i> Share</button>
+                    <button onclick="exportPaletteImage()" class="tooltip" data-tooltip="Download as image"><i
+                            class="fas fa-image"></i> Export Image</button>
+                </div>
+                <div id="palette-preview"></div>
+            </div>
+
+            <!-- CSS Gradient Generator -->
+            <div class="tool">
+                <h2><i class="fas fa-fill-drip"></i> CSS Gradient Generator</h2>
+                <button onclick="generateGradient()" class="tooltip" data-tooltip="Generate gradient"><i
+                        class="fas fa-sync-alt"></i> Generate</button>
+                <div id="gradient-preview" style="height: 120px; margin: 15px 0; border-radius: 10px;"></div>
+                <textarea id="gradient-code" readonly></textarea>
+            </div>
+
+            <!-- Dummy Text Generator -->
+            <div class="tool">
+                <h2><i class="fas fa-file-alt"></i> Lorem Ipsum Generator</h2>
+                <div class="input-group">
+                    <label>Paragraphs:</label>
+                    <input type="number" id="lorem-paragraphs" min="1" value="1">
+                </div>
+                <div class="input-group">
+                    <label>Words per Paragraph:</label>
+                    <input type="number" id="lorem-words" min="5" value="20">
+                </div>
+                <div class="input-group">
+                    <label>Vibe:</label>
+                    <select id="lorem-vibe">
+                        <option value="classic">Classic Lorem</option>
+                        <option value="corporate">Corporate Jargon</option>
+                        <option value="tech">Tech Buzzwords</option>
+                        <option value="fantasy">Fantasy Lore</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button onclick="generateLorem()" class="tooltip" data-tooltip="Generate text"><i
+                            class="fas fa-sync-alt"></i> Generate</button>
+                    <button onclick="copyLorem()" class="tooltip" data-tooltip="Copy to clipboard"><i
+                            class="fas fa-copy"></i> Copy</button>
+                </div>
+                <div id="lorem-spinner" class="spinner"></div>
+                <textarea id="lorem-text"></textarea>
+            </div>
+
+            <!-- JSON Formatter -->
+            <div class="tool">
+                <h2><i class="fas fa-code"></i> JSON Formatter</h2>
+                <textarea id="json-input" placeholder="Paste JSON here"></textarea>
+                <div class="button-group">
+                    <button onclick="formatJSON()" class="tooltip" data-tooltip="Format JSON"><i
+                            class="fas fa-indent"></i>
+                        Format</button>
+                    <button onclick="undoJSON()" class="tooltip" data-tooltip="Undo last format"><i
+                            class="fas fa-undo"></i>
+                        Undo</button>
+                </div>
+                <div id="json-spinner" class="spinner"></div>
+                <textarea id="json-output" readonly></textarea>
+            </div>
+
+            <!-- Code Snippet Saver -->
+            <div class="tool">
+                <h2><i class="fas fa-save"></i> Code Snippet Saver</h2>
+                <input id="snippet-name" placeholder="Snippet name">
+                <select id="snippet-category">
+                    <option value="">No Category</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="CSS">CSS</option>
+                    <option value="HTML">HTML</option>
+                </select>
+                <textarea id="snippet-code" placeholder="Enter code snippet"></textarea>
+                <div class="button-group">
+                    <button onclick="saveSnippet()" class="tooltip" data-tooltip="Save snippet"><i
+                            class="fas fa-save"></i>
+                        Save</button>
+                    <button onclick="undoSnippet()" class="tooltip" data-tooltip="Undo last save"><i
+                            class="fas fa-undo"></i> Undo</button>
+                    <button onclick="document.getElementById('snippet-import').click()" class="tooltip"
+                        data-tooltip="Import snippets"><i class="fas fa-upload"></i> Import</button>
+                    <input type="file" id="snippet-import" accept=".json" style="display: none;">
+                    <button onclick="downloadSnippets()" class="tooltip" data-tooltip="Download snippets"><i
+                            class="fas fa-download"></i> Download</button>
+                </div>
+                <div id="snippet-spinner" class="spinner"></div>
+                <select id="snippet-filter" onchange="filterSnippets()">
+                    <option value="">All Categories</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="CSS">CSS</option>
+                    <option value="HTML">HTML</option>
+                </select>
+                <ul id="snippet-list"></ul>
+            </div>
+
+            <!-- Regex Tester -->
+            <div class="tool">
+                <h2><i class="fas fa-search"></i> Regex Tester</h2>
+                <div class="regex-split">
+                    <div>
+                        <input id="regex-input" placeholder="Enter regex (e.g., [a-z]+)">
+                        <select id="regex-cheatsheet" onchange="applyCheatsheet()">
+                            <option value="">Select a pattern</option>
+                            <option value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">Email</option>
+                            <option value="https?://[^\s/$.?#].[^\s]*">URL</option>
+                            <option value="\d{4}-\d{2}-\d{2}">Date (YYYY-MM-DD)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <textarea id="regex-test" placeholder="Enter text to test"></textarea>
+                    </div>
+                </div>
+                <button onclick="testRegex()" class="tooltip" data-tooltip="Test regex"><i class="fas fa-play"></i>
+                    Test</button>
+                <div id="regex-results"></div>
+            </div>
+
+            <!-- UUID Generator -->
+            <div class="tool">
+                <h2><i class="fas fa-key"></i> UUID Generator</h2>
+                <button onclick="generateUUIDs()" class="tooltip" data-tooltip="Generate UUIDs"><i
+                        class="fas fa-sync-alt"></i> Generate</button>
+                <ul id="uuid-list"></ul>
+            </div>
+        </div>
+        <div id="snippet-modal" class="modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-code"></i> Snippet Preview</h2>
+                <pre><code id="snippet-preview"></code></pre>
+                <button onclick="closeModal()">Close</button>
+            </div>
+        </div>
+        <div id="toast" class="toast"></div>
+    </main>
+    <footer
+        style=" color: #ffffff; text-align: center; padding: 1.5rem 0 0; font-size: 0.9rem;">
+
+        <div style="margin-top: 0.5rem;">
+            <a href="https://github.com/EloraPeter" target="_blank"
+                style="color: #ffffff; margin: 0 10px; text-decoration: none;">GitHub</a> |
+            <a href="https://wa.me/+2348105769233" target="_blank"
+                style="color: #ffffff; margin: 0 10px; text-decoration: none;">WhatsApp</a>
+        </div>
+        <p>© 2025 Dev Toolset. All rights reserved.</p>
+        <p>Built with ❤️ by Elora</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js" async></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
